@@ -1,0 +1,10 @@
+---
+import { controller } from '../controller';
+
+const address = controller.address.length ? controller.address : ['[src/controller.ts]'];
+---
+
+<address class="not-italic">
+  {address.map((line) => <>{line}<br /></>)}
+  <a href={`mailto:${controller.email}`}>{controller.email}</a>
+</address>

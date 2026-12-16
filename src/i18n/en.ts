@@ -270,6 +270,7 @@ export const en = {
     issues: 'Report Issue',
     links_title: 'Links',
     legal_title: 'Legal',
+    privacy: 'Privacy',
     copyright: '© 2026 open bridge server contributors',
   },
 };
