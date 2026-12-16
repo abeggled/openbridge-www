@@ -1,0 +1,74 @@
+# Telemetrie-Endpoint
+
+Empfängt die opt-in Nutzungsstatistik von open bridge server
+([openbridgeserver#1235](https://github.com/abeggled/openbridgeserver/issues/1235)) unter
+`https://telemetry.open-bridge.io`.
+
+| Endpoint | Verhalten |
+|---|---|
+| `POST /v1/ping` | prüft gegen `ping.schema.json`, legt die Zeile der Installation an oder ersetzt sie; `204`, `422` bei Schemafehler, `413` über 4 KB, `429` bei mehr als einem Ping pro Stunde und ID |
+| `DELETE /v1/installations/{id}` | löscht die Zeile; `204` auch bei unbekannter ID |
+| `GET /healthz` | Zustand des Dienstes |
+
+Ein Ping ohne `features` wird auch innerhalb der Stunde angenommen, wenn vorher `features`
+gespeichert waren: Der Widerruf der zweiten Einwilligung wirkt sofort. Weil keine IP-Adressen
+vorliegen, gibt es keine Begrenzung pro Absender; stattdessen werden höchstens 500 neue
+Installationen pro Stunde angenommen (`MAX_NEW_PER_HOUR`).
+
+## Was gespeichert wird
+
+Eine Tabelle mit einer Zeile pro Installation und nur dem letzten Stand: `installation_id`,
+`first_seen`, `last_seen`, `version`, `channel`, `platform`, `arch`, `os_id`, `python`,
+`features_json`. Keine Ping-Historie, keine IP-Adresse, kein User-Agent. Caddy reicht die Adresse
+nicht weiter und schreibt sie auch bei Fehlern nicht ins Log (globaler Block im `Caddyfile`).
+
+**Löschung:** sofort durch `DELETE` (Zustimmung zurückgezogen oder ID zurückgesetzt), sonst
+90 Tage nach dem letzten Ping durch `daily.sh`. Auf Anfrage mit `installation_id`:
+
+```sh
+curl -X DELETE https://telemetry.open-bridge.io/v1/installations/<id>
+```
+
+**Backup:** keines. Die Daten sind ersetzbar, und ein Backup würde Löschungen unterlaufen.
+
+**Zugriff:** nur wer Shell-Zugriff auf den Server hat. Der Container ist nicht auf dem Host
+veröffentlicht.
+
+## Deployment
+
+1. DNS-Eintrag `telemetry.open-bridge.io` auf den Server.
+2. Dienst starten, `CADDY_NETWORK` ist das Docker-Netz des Caddy-Containers:
+
+   ```sh
+   CADDY_NETWORK=<netz> docker compose -f telemetry/docker-compose.yml up -d --build
+   ```
+
+3. `Caddyfile` übernehmen und Caddy neu laden. Danach prüfen:
+   `curl https://telemetry.open-bridge.io/healthz`
+4. `openbridgeserver-ops` klonen, mit einem Deploy Key mit Schreibrecht nur für dieses Repo, und
+   den täglichen Lauf einrichten:
+
+   ```cron
+   17 3 * * *  /pfad/openbridge-www/telemetry/daily.sh /pfad/openbridgeserver-ops
+   ```
+
+Der Cronjob ist Teil der Datenschutzzusage: Er löscht abgelaufene Zeilen, bevor er die Statistik
+veröffentlicht. Fällt er aus, gilt die 90-Tage-Frist nicht.
+
+## Statistik
+
+`daily.sh` schreibt `stats/latest.json` und `stats/YYYY-MM-DD.json` ins Ops-Repo: Anzahl gesamt
+(letzte 90 Tage), aktiv in 7 und 30 Tagen sowie Zählungen je Feld. Werte mit weniger als fünf
+Installationen landen in `other`.
+
+## Schema ändern
+
+`ping.schema.json` wird in `openbridgeserver` unter `tests/contracts/telemetry-ping.schema.json`
+gespiegelt. Reihenfolge: zuerst hier deployen, dann den Client ändern. Ein neues Feld braucht
+außerdem die Datenschutzerklärung, die Hilfeseite und eine neue Einwilligung.
+
+## Tests
+
+```sh
+cd telemetry && pip install -r requirements_dev.txt && pytest
+```
