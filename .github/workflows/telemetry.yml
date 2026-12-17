@@ -1,0 +1,25 @@
+name: telemetry
+
+on:
+  push:
+    branches: [main]
+    paths: ['telemetry/**', '.github/workflows/telemetry.yml']
+  pull_request:
+    paths: ['telemetry/**', '.github/workflows/telemetry.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: telemetry
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements_dev.txt
+      - run: pytest
