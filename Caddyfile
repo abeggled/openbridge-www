@@ -2,6 +2,26 @@
 # Production: www.open-bridge.io + open-bridge.io
 # Beta:       beta.www.open-bridge.io
 # Demo:       demo.open-bridge.io
+# Telemetry:  telemetry.open-bridge.io
+
+# ── Logging ─────────────────────────────────────────────────────
+# No site writes an access log. Caddy still logs failed requests (e.g. when a
+# proxied container is down): without the visitor's address, and without the
+# installation ID in telemetry paths.
+{
+    log default {
+        format filter {
+            wrap json
+            fields {
+                request>remote_ip delete
+                request>remote_port delete
+                request>client_ip delete
+                request>headers delete
+                request>uri regexp "[0-9a-f]{8}-[0-9a-f-]{27}" "ID"
+            }
+        }
+    }
+}
 
 # ── Redirect apex to www ────────────────────────────────────────
 open-bridge.io {
@@ -49,4 +69,15 @@ beta.www.open-bridge.io {
 # ── Demo OBS instance ───────────────────────────────────────────
 demo.open-bridge.io {
     reverse_proxy obs:8080
+}
+
+# ── Telemetry endpoint (telemetry/README.md) ────────────────────
+# No `log` directive here: the privacy policy promises that no IP address is stored.
+telemetry.open-bridge.io {
+    request_body {
+        max_size 4KB
+    }
+    reverse_proxy telemetry:8080 {
+        header_up -X-Forwarded-For
+    }
 }

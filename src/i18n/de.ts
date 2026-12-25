@@ -272,6 +272,7 @@ export const de: Translations = {
     issues: 'Problem melden',
     links_title: 'Links',
     legal_title: 'Rechtliches',
+    privacy: 'Datenschutz',
     copyright: '© 2026 open bridge server Mitwirkende',
   },
 };

@@ -1,0 +1,114 @@
+---
+import LegalPage from '../../layouts/LegalPage.astro';
+import Controller from '../../components/Controller.astro';
+import { en as t } from '../../i18n/en';
+---
+
+<LegalPage t={t} lang="en" heading="Privacy policy" updated="As of December 2026">
+  <p>
+    This policy covers the website open-bridge.io and the voluntary usage statistics (telemetry) of the
+    open bridge server software. It follows the Swiss Federal Act on Data Protection (FADP) and the
+    EU General Data Protection Regulation (GDPR). The German version is authoritative.
+  </p>
+
+  <h2 id="controller">1. Controller</h2>
+  <Controller />
+
+  <h2 id="website">2. Website</h2>
+  <h3>Hosting and logs</h3>
+  <p>
+    The website is hosted on a server at Infomaniak Network SA in Switzerland. When you open it, your
+    browser transmits your IP address; without it no page can be delivered. The web server keeps no
+    access log. Only errors are logged, without the IP address. The legal basis is the legitimate
+    interest in operating the website (Art. 6(1)(f) GDPR).
+  </p>
+  <h3>No cookies, no tracking</h3>
+  <p>
+    The website sets no cookies and uses no analytics services. If you switch between the light and the
+    dark theme, your browser remembers that choice locally; it is not transmitted.
+  </p>
+  <h3>Google Fonts</h3>
+  <p>
+    Your browser loads the fonts from Google servers (fonts.googleapis.com and fonts.gstatic.com).
+    Google receives your IP address and details about your browser, also outside Switzerland and the EU.
+    The legal basis is the legitimate interest in a consistent appearance (Art. 6(1)(f) GDPR). Details
+    are in <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a>.
+  </p>
+  <h3>Demo and external links</h3>
+  <p>
+    A public test instance runs at demo.open-bridge.io on the same server. Do not enter personal data
+    there. Links to GitHub lead to a service of GitHub, Inc., whose own privacy policy applies.
+  </p>
+
+  <h2 id="telemetry">3. Usage statistics of open bridge server</h2>
+  <p>
+    <strong>The usage statistics are off until an administrator of the installation agrees.</strong>
+    Without consent the software sends nothing for them.
+  </p>
+  <h3>Purpose</h3>
+  <p>
+    We want to know how many installations exist, which platforms and versions they run on and which
+    features are used. This guides further development, for example which platforms we keep supporting.
+  </p>
+  <h3>Legal basis</h3>
+  <p>
+    Your consent (Art. 6(1)(a) GDPR), given separately for each of the two levels. We follow the
+    principles of Art. 6 FADP and inform you with this policy under Art. 19 FADP. The data contains no
+    details about you as a person. Because the random installation ID stays the same, we nevertheless
+    treat it like personal data.
+  </p>
+  <h3>Which data</h3>
+  <p>Level "Basic":</p>
+  <ul>
+    <li><code>schema</code>: version of the data format</li>
+    <li><code>installation_id</code>: random ID, created only once you agree, can be reset at any time</li>
+    <li><code>version</code> and <code>channel</code>: installed version and its kind (stable, rc, nightly, dev)</li>
+    <li><code>platform</code>: kind of installation (docker, lxc, native, unknown)</li>
+    <li><code>arch</code>: processor architecture</li>
+    <li><code>os_id</code>: name of the operating system, for example "debian"</li>
+    <li><code>python</code>: Python version</li>
+  </ul>
+  <p>Level "Feature usage", only with a second consent:</p>
+  <ul>
+    <li><code>adapters</code>: types of the enabled adapters, without count or names</li>
+    <li><code>datapoints_bucket</code> and <code>logic_graphs_bucket</code>: rough size classes for data points and logic sheets</li>
+    <li><code>history_backend</code>: kind of database used for the history</li>
+  </ul>
+  <p>
+    We also store the time of the first and of the latest report. <strong>IP addresses are not
+    stored.</strong> Names, host names, users, data points, group addresses, values or settings are not
+    transmitted. The software's user interface shows exactly what is sent.
+  </p>
+  <h3>Location, duration and recipients</h3>
+  <p>
+    The data is transmitted encrypted to telemetry.open-bridge.io and stored on a server at Infomaniak
+    Network SA in Switzerland. The European Commission has found that Switzerland provides an adequate
+    level of data protection (Decision 2000/518/EC). Infomaniak provides the server; we do not pass the
+    data on to anyone else.
+  </p>
+  <p>
+    We store only the latest report. Once it is more than 90 days old, the next successful daily
+    cleanup deletes it. We publish aggregated numbers without a time limit in the
+    <a href="https://github.com/abeggled/openbridgeserver-ops/tree/main/stats">project repository</a>;
+    groups of fewer than five installations do not appear there on their own.
+  </p>
+  <h3>Withdrawal and deletion</h3>
+  <p>
+    You can withdraw your consent at any time under <em>Settings → Usage statistics</em> (Art. 7(3)
+    GDPR). The software then deletes the installation ID and tells our server to delete the record. If
+    the server cannot be reached at that moment, the daily cleanup described above applies. You can
+    also request deletion by e-mail; we need the <code>installation_id</code> for that. Processing
+    up to the withdrawal remains lawful.
+  </p>
+
+  <h2 id="rights">4. Your rights</h2>
+  <p>
+    You have the right of access, rectification, erasure, restriction of processing, data portability
+    and objection. Write to the address above. We can only find a usage statistics record by its
+    <code>installation_id</code>.
+  </p>
+  <p>
+    You can also lodge a complaint with a supervisory authority: in Switzerland the Federal Data
+    Protection and Information Commissioner (FDPIC), in the EU the authority where you live.
+  </p>
+</LegalPage>

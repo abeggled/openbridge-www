@@ -1,0 +1,117 @@
+---
+import LegalPage from '../../layouts/LegalPage.astro';
+import Controller from '../../components/Controller.astro';
+import { de as t } from '../../i18n/de';
+---
+
+<LegalPage t={t} lang="de" heading="Datenschutzerklärung" updated="Stand: Dezember 2026">
+  <p>
+    Diese Erklärung gilt für die Website open-bridge.io und für die freiwillige Nutzungsstatistik
+    (Telemetrie) der Software open bridge server. Sie richtet sich nach dem Schweizer
+    Datenschutzgesetz (DSG) und der Datenschutz-Grundverordnung der EU (DSGVO).
+  </p>
+
+  <h2 id="controller">1. Verantwortlich</h2>
+  <Controller />
+
+  <h2 id="website">2. Website</h2>
+  <h3>Hosting und Logs</h3>
+  <p>
+    Die Website liegt auf einem Server bei Infomaniak Network SA in der Schweiz. Beim Aufruf überträgt
+    dein Browser technisch bedingt deine IP-Adresse, ohne sie kann keine Seite ausgeliefert werden.
+    Der Webserver führt kein Zugriffsprotokoll. Protokolliert werden nur Fehler, ohne IP-Adresse.
+    Rechtsgrundlage ist das berechtigte Interesse am Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).
+  </p>
+  <h3>Keine Cookies, kein Tracking</h3>
+  <p>
+    Die Website setzt keine Cookies und verwendet keine Analysedienste. Wenn du zwischen hellem und
+    dunklem Design wechselst, merkt sich dein Browser diese Wahl lokal; sie wird nicht übertragen.
+  </p>
+  <h3>Google Fonts</h3>
+  <p>
+    Die Schriften lädt dein Browser von Servern von Google (fonts.googleapis.com und
+    fonts.gstatic.com). Dabei erhält Google deine IP-Adresse und Angaben zu deinem Browser, auch
+    ausserhalb der Schweiz und der EU. Rechtsgrundlage ist das berechtigte Interesse an einer
+    einheitlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO). Näheres steht in der
+    <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.
+  </p>
+  <h3>Demo und externe Links</h3>
+  <p>
+    Unter demo.open-bridge.io läuft eine öffentliche Testinstanz auf demselben Server. Gib dort keine
+    persönlichen Daten ein. Links zu GitHub führen zu einem Angebot der GitHub, Inc.; dort gilt deren
+    Datenschutzerklärung.
+  </p>
+
+  <h2 id="telemetry">3. Nutzungsstatistik von open bridge server</h2>
+  <p>
+    <strong>Die Nutzungsstatistik ist ausgeschaltet, bis ein Administrator der Installation zustimmt.</strong>
+    Ohne Zustimmung sendet die Software dafür nichts.
+  </p>
+  <h3>Zweck</h3>
+  <p>
+    Wir möchten wissen, wie viele Installationen es gibt, auf welchen Plattformen und in welchen
+    Versionen sie laufen und welche Funktionen genutzt werden. Danach richten wir die Weiterentwicklung
+    aus, zum Beispiel welche Plattformen wir weiter unterstützen.
+  </p>
+  <h3>Rechtsgrundlage</h3>
+  <p>
+    Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), getrennt für die beiden Stufen. Wir beachten die
+    Grundsätze von Art. 6 DSG und informieren mit dieser Erklärung nach Art. 19 DSG. Die Daten
+    enthalten keine Angaben zu deiner Person. Weil die zufällige Installations-ID gleich bleibt,
+    behandeln wir sie trotzdem wie personenbezogene Daten.
+  </p>
+  <h3>Welche Daten</h3>
+  <p>Stufe „Basis“:</p>
+  <ul>
+    <li><code>schema</code>: Version des Datenformats</li>
+    <li><code>installation_id</code>: zufällige ID, erst mit der Zustimmung erzeugt und jederzeit zurücksetzbar</li>
+    <li><code>version</code> und <code>channel</code>: installierte Version und ihre Art (stable, rc, nightly, dev)</li>
+    <li><code>platform</code>: Installationsart (docker, lxc, native, unknown)</li>
+    <li><code>arch</code>: Prozessorarchitektur</li>
+    <li><code>os_id</code>: Name des Betriebssystems, zum Beispiel „debian“</li>
+    <li><code>python</code>: Python-Version</li>
+  </ul>
+  <p>Stufe „Feature-Nutzung“, nur mit einer zweiten Zustimmung:</p>
+  <ul>
+    <li><code>adapters</code>: Typen der aktivierten Adapter, ohne Anzahl und Namen</li>
+    <li><code>datapoints_bucket</code> und <code>logic_graphs_bucket</code>: grobe Grössenklassen für Datenpunkte und Logikblätter</li>
+    <li><code>history_backend</code>: Art der Datenbank für die Historie</li>
+  </ul>
+  <p>
+    Dazu speichern wir den Zeitpunkt der ersten und der letzten Meldung. <strong>Nicht gespeichert
+    werden IP-Adressen.</strong> Nicht übertragen werden Namen, Hostnamen, Benutzer, Datenpunkte,
+    Gruppenadressen, Werte oder Einstellungen. Die Oberfläche der Software zeigt genau, was gesendet wird.
+  </p>
+  <h3>Speicherort, Dauer und Empfänger</h3>
+  <p>
+    Die Daten werden verschlüsselt an telemetry.open-bridge.io übertragen und auf einem Server bei
+    Infomaniak Network SA in der Schweiz gespeichert. Die EU-Kommission bescheinigt der Schweiz ein
+    angemessenes Datenschutzniveau (Entscheidung 2000/518/EG). Infomaniak stellt den Server bereit; an
+    andere geben wir die Daten nicht weiter.
+  </p>
+  <p>
+    Wir speichern nur die jeweils letzte Meldung. Liegt sie länger als 90 Tage zurück, wird sie beim
+    nächsten erfolgreichen täglichen Löschlauf gelöscht. Unbefristet veröffentlichen wir
+    zusammengefasste Zahlen im <a href="https://github.com/abeggled/openbridgeserver-ops/tree/main/stats">Projekt-Repository</a>;
+    Gruppen mit weniger als fünf Installationen erscheinen dort nicht einzeln.
+  </p>
+  <h3>Widerruf und Löschung</h3>
+  <p>
+    Du kannst die Einwilligung jederzeit unter <em>Einstellungen → Nutzungsstatistik</em> widerrufen
+    (Art. 7 Abs. 3 DSGVO). Die Software löscht dann die Installations-ID und weist unseren Server an, den
+    Datensatz zu löschen. Ist der Server in diesem Moment nicht erreichbar, gilt der oben beschriebene
+    tägliche Löschlauf. Du kannst die Löschung auch per E-Mail verlangen; dafür brauchen wir die
+    <code>installation_id</code>. Was bis zum Widerruf verarbeitet wurde, bleibt rechtmässig.
+  </p>
+
+  <h2 id="rights">4. Deine Rechte</h2>
+  <p>
+    Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+    Datenübertragbarkeit und Widerspruch. Schreib dazu an die Adresse oben. Einen Datensatz der
+    Nutzungsstatistik können wir nur über die <code>installation_id</code> finden.
+  </p>
+  <p>
+    Du kannst dich ausserdem bei einer Aufsichtsbehörde beschweren: in der Schweiz beim Eidgenössischen
+    Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB), in der EU bei der Behörde deines Wohnorts.
+  </p>
+</LegalPage>
