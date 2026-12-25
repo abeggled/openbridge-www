@@ -9,7 +9,7 @@ COPY app/ ./app/
 RUN useradd --system --uid 10001 telemetry && install -d -o telemetry /data
 USER telemetry
 VOLUME ["/data"]
-EXPOSE 8080
+EXPOSE 8082
 
 # One worker: the store serializes writes itself. No access log.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log", "--no-proxy-headers"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8082", "--no-access-log", "--no-proxy-headers"]
