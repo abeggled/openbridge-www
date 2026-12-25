@@ -87,8 +87,8 @@ import { en as t } from '../../i18n/en';
     data on to anyone else.
   </p>
   <p>
-    Only the latest report is stored, no history. It is deleted 90 days after the latest report. We
-    publish aggregated numbers without a time limit in the
+    We store only the latest report. Once it is more than 90 days old, the next successful daily
+    cleanup deletes it. We publish aggregated numbers without a time limit in the
     <a href="https://github.com/abeggled/openbridgeserver-ops/tree/main/stats">project repository</a>;
     groups of fewer than five installations do not appear there on their own.
   </p>
@@ -96,8 +96,8 @@ import { en as t } from '../../i18n/en';
   <p>
     You can withdraw your consent at any time under <em>Settings → Usage statistics</em> (Art. 7(3)
     GDPR). The software then deletes the installation ID and tells our server to delete the record. If
-    the server cannot be reached at that moment, the record is deleted after 90 days at the latest. You
-    can also request deletion by e-mail; we need the <code>installation_id</code> for that. Processing
+    the server cannot be reached at that moment, the daily cleanup described above applies. You can
+    also request deletion by e-mail; we need the <code>installation_id</code> for that. Processing
     up to the withdrawal remains lawful.
   </p>
 

@@ -22,8 +22,9 @@ Eine Tabelle mit einer Zeile pro Installation und nur dem letzten Stand: `instal
 `features_json`. Keine Ping-Historie, keine IP-Adresse, kein User-Agent. Caddy reicht die Adresse
 nicht weiter und schreibt sie auch bei Fehlern nicht ins Log (globaler Block im `Caddyfile`).
 
-**Löschung:** sofort durch `DELETE` (Zustimmung zurückgezogen oder ID zurückgesetzt), sonst
-90 Tage nach dem letzten Ping durch den täglichen Telemetrie-Job. Auf Anfrage mit `installation_id`:
+**Löschung:** sofort durch `DELETE` (Zustimmung zurückgezogen oder ID zurückgesetzt). Liegt der letzte
+Ping länger als 90 Tage zurück, löscht der nächste erfolgreiche tägliche Löschlauf den Datensatz.
+Auf Anfrage mit `installation_id`:
 
 ```sh
 curl -X DELETE https://telemetry.open-bridge.io/v1/installations/<id>
@@ -57,8 +58,8 @@ veröffentlicht.
    `TELEMETRY_CONTAINER` setzen. Ein bestehender Aufruf von `telemetry/daily.sh` ruft denselben
    Ops-Job auf. Dafür muss der angegebene Ops-Checkout `scripts/publish_stats.py` enthalten.
 
-Der Cronjob ist Teil der Datenschutzzusage. Er löscht abgelaufene Zeilen vor der Prüfung und
-Veröffentlichung der Statistik. Fällt er aus, gilt die 90-Tage-Frist nicht.
+Der Cronjob löscht abgelaufene Zeilen vor der Prüfung und Veröffentlichung der Statistik. Fällt ein
+Löschlauf aus, bleiben diese Zeilen bis zum nächsten erfolgreichen Löschlauf gespeichert.
 
 ## Statistik
 

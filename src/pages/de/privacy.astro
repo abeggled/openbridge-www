@@ -90,18 +90,18 @@ import { de as t } from '../../i18n/de';
     andere geben wir die Daten nicht weiter.
   </p>
   <p>
-    Gespeichert ist nur die jeweils letzte Meldung, kein Verlauf. 90 Tage nach der letzten Meldung wird
-    sie gelöscht. Unbefristet veröffentlichen wir zusammengefasste Zahlen im
-    <a href="https://github.com/abeggled/openbridgeserver-ops/tree/main/stats">Projekt-Repository</a>;
+    Wir speichern nur die jeweils letzte Meldung. Liegt sie länger als 90 Tage zurück, wird sie beim
+    nächsten erfolgreichen täglichen Löschlauf gelöscht. Unbefristet veröffentlichen wir
+    zusammengefasste Zahlen im <a href="https://github.com/abeggled/openbridgeserver-ops/tree/main/stats">Projekt-Repository</a>;
     Gruppen mit weniger als fünf Installationen erscheinen dort nicht einzeln.
   </p>
   <h3>Widerruf und Löschung</h3>
   <p>
     Du kannst die Einwilligung jederzeit unter <em>Einstellungen → Nutzungsstatistik</em> widerrufen
     (Art. 7 Abs. 3 DSGVO). Die Software löscht dann die Installations-ID und weist unseren Server an, den
-    Datensatz zu löschen. Ist der Server in diesem Moment nicht erreichbar, wird der Datensatz nach
-    spätestens 90 Tagen gelöscht. Du kannst die Löschung auch per E-Mail verlangen; dafür brauchen wir
-    die <code>installation_id</code>. Was bis zum Widerruf verarbeitet wurde, bleibt rechtmässig.
+    Datensatz zu löschen. Ist der Server in diesem Moment nicht erreichbar, gilt der oben beschriebene
+    tägliche Löschlauf. Du kannst die Löschung auch per E-Mail verlangen; dafür brauchen wir die
+    <code>installation_id</code>. Was bis zum Widerruf verarbeitet wurde, bleibt rechtmässig.
   </p>
 
   <h2 id="rights">4. Deine Rechte</h2>
