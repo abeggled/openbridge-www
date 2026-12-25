@@ -20,7 +20,7 @@ const lxc = t.install.lxc;
       {lxc.steps.map((step, idx) => (
         <div class="flex gap-4">
           {/* Step number */}
-          <div class="flex-shrink-0 flex h-7 w-7 items-center justify-center rounded-full border border-bridge-900/60 font-mono text-xs text-bridge-600">
+          <div class="shrink-0 flex h-7 w-7 items-center justify-center rounded-full border border-bridge-900/60 font-mono text-xs text-bridge-600">
             {idx + 1}
           </div>
 
@@ -31,7 +31,7 @@ const lxc = t.install.lxc;
               <ul class="flex flex-col gap-1.5 mb-3">
                 {step.items.map((item) => (
                   <li class="flex gap-2 text-xs text-[var(--c-text-3)] leading-relaxed">
-                    <span class="mt-1 flex-shrink-0 h-1.5 w-1.5 rounded-full bg-bridge-700/60"></span>
+                    <span class="mt-1 shrink-0 h-1.5 w-1.5 rounded-full bg-bridge-700/60"></span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -47,7 +47,7 @@ const lxc = t.install.lxc;
                     <span class="h-2.5 w-2.5 rounded-full bg-bridge-950"></span>
                   </div>
                   <button
-                    class="copy-btn opacity-0 group-hover/code:opacity-100 transition font-mono text-[10px] text-bridge-700 hover:text-bridge-400 px-2 py-0.5 rounded"
+                    class="copy-btn opacity-0 group-hover/code:opacity-100 transition font-mono text-[10px] text-bridge-700 hover:text-bridge-400 px-2 py-0.5 rounded-sm"
                     data-code={step.code}
                   >
                     copy

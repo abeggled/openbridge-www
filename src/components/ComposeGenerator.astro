@@ -119,7 +119,7 @@ const g = t.generator;
                 type="text"
                 placeholder={g.domain_placeholder}
                 value="obs.example.com"
-                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-none transition"
+                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-hidden transition"
               />
             </div>
             <div>
@@ -129,7 +129,7 @@ const g = t.generator;
                 type="text"
                 placeholder={g.timezone_placeholder}
                 value="Europe/Zurich"
-                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-none transition"
+                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-hidden transition"
               />
             </div>
             <div id="port-field">
@@ -139,7 +139,7 @@ const g = t.generator;
                 type="text"
                 placeholder="8080"
                 value="8080"
-                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-none transition"
+                class="w-full rounded-md border border-bridge-950/60 bg-[var(--c-bg-alt)] px-3 py-2 font-mono text-xs text-[var(--c-text-1)] placeholder-[var(--c-placeholder)] focus:border-bridge-700 focus:outline-hidden transition"
               />
             </div>
           </div>
@@ -171,13 +171,13 @@ const g = t.generator;
               <div class="flex gap-2">
                 <button
                   id="copy-output"
-                  class="font-mono text-[10px] text-bridge-700 hover:text-bridge-400 transition px-2 py-0.5 rounded border border-bridge-950/60 hover:border-bridge-800"
+                  class="font-mono text-[10px] text-bridge-700 hover:text-bridge-400 transition px-2 py-0.5 rounded-sm border border-bridge-950/60 hover:border-bridge-800"
                 >
                   {g.copy}
                 </button>
                 <button
                   id="download-output"
-                  class="font-mono text-[10px] text-bridge-700 hover:text-bridge-400 transition px-2 py-0.5 rounded border border-bridge-950/60 hover:border-bridge-800"
+                  class="font-mono text-[10px] text-bridge-700 hover:text-bridge-400 transition px-2 py-0.5 rounded-sm border border-bridge-950/60 hover:border-bridge-800"
                 >
                   {g.download}
                 </button>
@@ -704,7 +704,7 @@ function buildTabs(cfg: GenConfig) {
   tabs.forEach(({ key, label }) => {
     const btn = document.createElement('button');
     btn.textContent = label;
-    btn.className = 'gen-tab flex-shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition';
+    btn.className = 'gen-tab shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition';
     btn.dataset.tab = key;
     btn.addEventListener('click', () => switchTab(key));
     outputTabs.appendChild(btn);
@@ -718,8 +718,8 @@ function switchTab(tab: TabKey) {
   document.querySelectorAll<HTMLElement>('.gen-tab').forEach(b => {
     const on = b.dataset.tab === tab;
     b.className = on
-      ? 'gen-tab flex-shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition bg-bridge-900/60 text-[var(--c-code-text)]'
-      : 'gen-tab flex-shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition text-[var(--c-text-4)] hover:text-bridge-400';
+      ? 'gen-tab shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition bg-bridge-900/60 text-[var(--c-code-text)]'
+      : 'gen-tab shrink-0 rounded-md px-3 py-1.5 font-mono text-xs transition text-[var(--c-text-4)] hover:text-bridge-400';
   });
 }
 
