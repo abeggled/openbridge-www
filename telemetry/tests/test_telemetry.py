@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import daily, store
+from app import daily, labels, store
 from app.main import app
 from app.store import DAY, HOUR, RETENTION_DAYS, Store, TooManyRequests
 
@@ -149,6 +149,51 @@ def test_small_groups_disappear_into_other(db):
     assert stats["features"]["adapters"] == {"knx": 12, "other": 4}
     assert "gentoo" not in json.dumps(stats) and "riscv64" not in json.dumps(stats)
     assert all(row["installation_id"] not in json.dumps(stats) for row in db.all())
+
+
+@pytest.mark.parametrize(
+    ("field", "text"),
+    [
+        ("version", "visit.scam-example.invalid"),
+        ("version", "cea343f5-bff9-4b84-b9d5-497d5c1140da"),  # the Ops publisher refuses an export with a UUID
+        ("arch", "visit.scam-example.invalid"),
+        ("os_id", "visit.scam-example.invalid"),
+    ],
+)
+def test_forged_pings_cannot_publish_chosen_text(client, field, text):
+    for _ in range(daily.MIN_GROUP):
+        assert client.post("/v1/ping", json=ping(**{field: text})).status_code == 204
+    reader = Store(client.db_path)
+    try:
+        stats = daily.aggregate(reader.all(), NOW)
+    finally:
+        reader.close()
+    assert stats[field] == {"other": daily.MIN_GROUP}
+    assert text not in json.dumps(stats)
+
+
+def test_forged_adapter_names_are_not_published(db):
+    for _ in range(daily.MIN_GROUP):
+        db.ping(ping(features={**FEATURES, "adapters": ["knx", "visit_scam_example"]}), NOW)
+    assert daily.aggregate(db.all(), NOW)["features"]["adapters"] == {"knx": 5, "other": 5}
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("2026.12.0", "2026.12.0"),
+        ("2026.12.0-rc1", "2026.12.0-RC1"),
+        ("nightly-20261225", "nightly-20261225"),
+        ("nightly-20261225-0badbee", "nightly-20261225"),
+        ("dev-version", "dev-version"),
+        ("nightly-20261340", "other"),
+        ("2026.13.0", "other"),
+        ("2026.12.0-beta", "other"),
+        ("2026.12.0-RC1-text", "other"),
+    ],
+)
+def test_version_labels(value, expected):
+    assert labels.label("version", value) == expected
 
 
 def test_empty_database(db):

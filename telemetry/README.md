@@ -68,6 +68,11 @@ Installationen in den letzten 90 Tagen, den aktiven Installationen in 7 und 30 T
 Zählungen je Feld. Werte mit weniger als fünf Installationen landen in `other`. Schlägt die
 Prüfung vor dem Push fehl, bleiben die zuletzt veröffentlichten Dateien erhalten.
 
+Pings sind anonym, ihr Inhalt ist also nicht vertrauenswürdig. `version`, `arch`, `os_id` und
+`adapters` erscheinen deshalb nur mit Werten, die `app/labels.py` kennt; alles andere zählt als
+`other`. Nightlies werden je Tag ohne Commit gezählt. Neue Adapter, Architekturen oder
+Distributionen dort ergänzen; gespeicherte Pings zählen ab dem nächsten täglichen Lauf richtig.
+
 ## Schema ändern
 
 `ping.schema.json` wird in `openbridgeserver` unter `tests/contracts/telemetry-ping.schema.json`
