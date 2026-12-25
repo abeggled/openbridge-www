@@ -23,7 +23,7 @@ Eine Tabelle mit einer Zeile pro Installation und nur dem letzten Stand: `instal
 nicht weiter und schreibt sie auch bei Fehlern nicht ins Log (globaler Block im `Caddyfile`).
 
 **Löschung:** sofort durch `DELETE` (Zustimmung zurückgezogen oder ID zurückgesetzt), sonst
-90 Tage nach dem letzten Ping durch `daily.sh`. Auf Anfrage mit `installation_id`:
+90 Tage nach dem letzten Ping durch den täglichen Telemetrie-Job. Auf Anfrage mit `installation_id`:
 
 ```sh
 curl -X DELETE https://telemetry.open-bridge.io/v1/installations/<id>
@@ -45,21 +45,27 @@ veröffentlicht.
 
 3. `Caddyfile` übernehmen und Caddy neu laden. Danach prüfen:
    `curl https://telemetry.open-bridge.io/healthz`
-4. `openbridgeserver-ops` klonen, mit einem Deploy Key mit Schreibrecht nur für dieses Repo, und
+4. `openbridgeserver-ops` mit einem Deploy Key mit Schreibrecht für dieses Repo klonen.
+   Sobald [Ops-PR #2](https://github.com/abeggled/openbridgeserver-ops/pull/2) enthalten ist,
    den täglichen Lauf einrichten:
 
    ```cron
-   17 3 * * *  /pfad/openbridge-www/telemetry/daily.sh /pfad/openbridgeserver-ops
+   17 3 * * *  python3 /pfad/openbridgeserver-ops/scripts/publish_stats.py
    ```
 
-Der Cronjob ist Teil der Datenschutzzusage: Er löscht abgelaufene Zeilen, bevor er die Statistik
-veröffentlicht. Fällt er aus, gilt die 90-Tage-Frist nicht.
+   Der Container heisst standardmässig `telemetry`. Bei einem anderen Namen im Cron-Job
+   `TELEMETRY_CONTAINER` setzen. Ein bestehender Aufruf von `telemetry/daily.sh` ruft denselben
+   Ops-Job auf. Dafür muss der angegebene Ops-Checkout `scripts/publish_stats.py` enthalten.
+
+Der Cronjob ist Teil der Datenschutzzusage. Er löscht abgelaufene Zeilen vor der Prüfung und
+Veröffentlichung der Statistik. Fällt er aus, gilt die 90-Tage-Frist nicht.
 
 ## Statistik
 
-`daily.sh` schreibt `stats/latest.json` und `stats/YYYY-MM-DD.json` ins Ops-Repo: Anzahl gesamt
-(letzte 90 Tage), aktiv in 7 und 30 Tagen sowie Zählungen je Feld. Werte mit weniger als fünf
-Installationen landen in `other`.
+Der Ops-Job veröffentlicht `stats/latest.json` und `stats/YYYY-MM-DD.json` mit der Anzahl
+Installationen in den letzten 90 Tagen, den aktiven Installationen in 7 und 30 Tagen und
+Zählungen je Feld. Werte mit weniger als fünf Installationen landen in `other`. Schlägt die
+Prüfung vor dem Push fehl, bleiben die zuletzt veröffentlichten Dateien erhalten.
 
 ## Schema ändern
 

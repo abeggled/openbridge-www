@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import uuid
 from pathlib import Path
 
@@ -156,39 +157,45 @@ def test_empty_database(db):
     assert stats["version"] == {}
 
 
-def test_daily_publishes_into_the_ops_repository(tmp_path):
-    """daily.sh against a local bare repository; `docker exec` is replaced by the plain command."""
-    root = Path(__file__).resolve().parents[1]
+def test_daily_collects_statistics_after_purging_expired_installations(tmp_path):
     database = tmp_path / "telemetry.db"
     seeded = Store(database)
     seeded.ping(ping(), 1)  # 1970: expired
     seeded.close()
 
-    stub = tmp_path / "bin"
-    stub.mkdir()
-    (stub / "docker").write_text(f'#!/bin/sh\nshift 2\ncd "{root}" && exec "$@"\n')
-    (stub / "docker").chmod(0o755)
-    env = {
-        "PATH": f"{stub}:{os.environ['PATH']}",
-        "HOME": str(tmp_path),
-        "TELEMETRY_DB": str(database),
-        "GIT_CONFIG_GLOBAL": "/dev/null",
-        **{f"GIT_{role}_{key}": value for role in ("AUTHOR", "COMMITTER") for key, value in (("NAME", "t"), ("EMAIL", "t@example.org"))},
-    }
+    result = subprocess.run(
+        [sys.executable, "-m", "app.daily"],
+        cwd=Path(__file__).resolve().parents[1],
+        env={**os.environ, "TELEMETRY_DB": str(database)},
+        check=True,
+        capture_output=True,
+        text=True,
+    )
 
-    def run(*command, cwd=tmp_path):
-        return subprocess.run(command, cwd=cwd, env=env, check=True, capture_output=True, text=True).stdout
+    assert json.loads(result.stdout)["total"] == 0
+    assert "deleted 1 expired installations" in result.stderr
 
-    run("git", "init", "-q", "--bare", "-b", "main", "origin.git")
-    run("git", "clone", "-q", "origin.git", "ops")
-    run("git", "checkout", "-q", "-B", "main", cwd=tmp_path / "ops")
-    run("git", "commit", "-q", "--allow-empty", "-m", "init", cwd=tmp_path / "ops")
-    run("git", "push", "-q", "origin", "main", cwd=tmp_path / "ops")
 
-    assert "published" in run(str(root / "daily.sh"), str(tmp_path / "ops"))
-    assert "already published" in run(str(root / "daily.sh"), str(tmp_path / "ops"))
+def test_daily_wrapper_delegates_to_the_ops_publisher(tmp_path):
+    wrapper = Path(__file__).resolve().parents[1] / "daily.sh"
+    ops = tmp_path / "ops checkout"
+    ops.mkdir()
 
-    files = run("git", "ls-tree", "-r", "--name-only", "main", cwd=tmp_path / "origin.git").split()
-    latest = json.loads(run("git", "show", "main:stats/latest.json", cwd=tmp_path / "origin.git"))
-    assert files == [f"stats/{latest['date']}.json", "stats/latest.json"]
-    assert latest["total"] == 0
+    missing = subprocess.run([str(wrapper), str(ops)], capture_output=True, text=True)
+    assert missing.returncode == 1
+    assert "Update the openbridgeserver-ops checkout" in missing.stderr
+
+    publisher = ops / "scripts" / "publish_stats.py"
+    publisher.parent.mkdir()
+    publisher.write_text(
+        "import os\nprint(os.environ['TELEMETRY_CONTAINER'])\nraise SystemExit(7)\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [str(wrapper), str(ops)],
+        env={**os.environ, "TELEMETRY_CONTAINER": "obs-telemetry-test"},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 7
+    assert result.stdout.strip() == "obs-telemetry-test"
