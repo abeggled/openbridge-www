@@ -77,7 +77,7 @@ telemetry.open-bridge.io {
     request_body {
         max_size 4KB
     }
-    reverse_proxy telemetry:8080 {
+    reverse_proxy telemetry:8082 {
         header_up -X-Forwarded-For
     }
 }
